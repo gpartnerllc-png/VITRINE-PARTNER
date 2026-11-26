@@ -8,6 +8,7 @@ export const SITE = {
 };
 
 export const CATEGORIES = [
+  { id: "ecossistema", label: "Ecossistema Droppfy", short: "Ecossistema", icon: "sparkle", color: "#f5c45e" },
   { id: "logistica", label: "Logística & Gestão", short: "Logística", icon: "truck", color: "#a78bfa" },
   { id: "financeiro", label: "Financeiro & Cripto", short: "Financeiro", icon: "wallet", color: "#22d3ee" },
   { id: "renda", label: "Renda & Afiliação", short: "Renda", icon: "trend", color: "#fbbf24" },
@@ -23,6 +24,99 @@ export const CATEGORIES = [
 const o = (label, url, note = "", extra = {}) => ({ label, url, note, ...extra });
 
 const RAW = [
+  {
+    id: "droppfy-distribuicao",
+    name: "Droppfy Distribuição",
+    category: "ecossistema",
+    tagline: "Atacado, varejo e revenda em uma operação integrada.",
+    desc: "Ambiente de distribuição do ecossistema Droppfy para conhecer produtos, comprar no atacado ou varejo e acompanhar oportunidades de revenda.",
+    tags: ["droppfy", "distribuição", "atacado", "varejo", "revenda"],
+    badges: ["Ecossistema"],
+    featured: true,
+    image: "assets/products/droppfy-distribuicao.svg",
+    offers: [o("Conhecer a distribuição", "https://business.droppfy.com", "Atacado, varejo e revenda")],
+  },
+  {
+    id: "imobi",
+    name: "IMOBI",
+    category: "ecossistema",
+    tagline: "Curadoria imobiliária para o DF e entorno.",
+    desc: "Vitrine imobiliária multi-marca com imóveis selecionados, busca por perfil e atendimento para compra, locação e oportunidades do DF e entorno.",
+    tags: ["droppfy", "imóveis", "imobiliária", "df", "locação", "compra"],
+    badges: ["Ecossistema"],
+    featured: true,
+    image: "assets/products/imobi.svg",
+    offers: [o("Explorar imóveis", "https://imobi.droppfy.com", "Curadoria imobiliária")],
+  },
+  {
+    id: "importstore",
+    name: "ImportStore",
+    category: "ecossistema",
+    tagline: "Importação premium com experiência de compra completa.",
+    desc: "Loja de importação premium do ecossistema, com catálogo, pedidos, pagamentos e consultor inteligente para ajudar na escolha.",
+    tags: ["droppfy", "importação", "premium", "loja", "compras"],
+    badges: ["Ecossistema"],
+    image: "assets/products/importstore.svg",
+    offers: [o("Visitar a loja", "https://importstore.pages.dev", "Importação premium")],
+  },
+  {
+    id: "noxmob",
+    name: "NoxMob SmartPOS",
+    category: "ecossistema",
+    tagline: "PDV, hotel, pagamentos e atendimento no mesmo sistema.",
+    desc: "SmartPOS unificado para operações de varejo e hotelaria, com controle de pedidos, pagamentos, atendimento e recursos de automação.",
+    tags: ["droppfy", "smartpos", "pdv", "hotel", "pagamentos", "pix"],
+    badges: ["Ecossistema"],
+    featured: true,
+    image: "assets/products/noxmob.svg",
+    offers: [o("Conhecer o NoxMob", "https://nox.droppfy.com", "SmartPOS integrado")],
+  },
+  {
+    id: "xcws",
+    name: "X CWS-LOG+",
+    category: "ecossistema",
+    tagline: "Cotação e inteligência logística para o seu negócio.",
+    desc: "Plataforma Droppfy de logística e fretes para organização de importações, cotações e acompanhamento operacional. O acesso é restrito.",
+    tags: ["droppfy", "logística", "frete", "cotação", "importação", "cws"],
+    badges: ["Ecossistema"],
+    featured: true,
+    note: "Acesso restrito",
+    image: "assets/products/xcws.svg",
+    offers: [o("Acessar a plataforma", "https://xcws.droppfy.com", "Logística e fretes")],
+  },
+  {
+    id: "xpartner-bank",
+    name: "xPartner Bank",
+    category: "ecossistema",
+    tagline: "Núcleo financeiro em tempo real para comerciantes.",
+    desc: "Infraestrutura financeira do ecossistema para organizar contas, movimentações e recebíveis, com demonstração pública e acesso administrativo restrito.",
+    tags: ["droppfy", "banco", "financeiro", "recebíveis", "comerciante"],
+    badges: ["Ecossistema"],
+    image: "assets/products/xpartner-bank.svg",
+    offers: [o("Conhecer o xPartner Bank", "https://xpartner-bank-edge.contatodroppfy.workers.dev", "Núcleo financeiro")],
+  },
+  {
+    id: "xpartner-parcelas",
+    name: "xPartner Parcelas",
+    category: "ecossistema",
+    tagline: "Pix ou cartão parcelado para vender mais.",
+    desc: "Solução de compra agora e pagamento depois para comerciantes, com checkout em Pix ou cartão, aprovação e gestão de recebíveis.",
+    tags: ["droppfy", "parcelas", "pix", "cartão", "bnpl", "recebíveis"],
+    badges: ["Ecossistema"],
+    image: "assets/products/xpartner-parcelas.svg",
+    offers: [o("Conhecer o xPartner Parcelas", "https://xpartner-parcelas.contatodroppfy.workers.dev", "Pix e cartão parcelado")],
+  },
+  {
+    id: "ianf",
+    name: "IANF",
+    category: "ecossistema",
+    tagline: "Balanços e nota fiscal com inteligência tributária.",
+    desc: "Sistema do ecossistema para organização de balanços, emissão de nota fiscal e apoio à rotina fiscal de empresas e prestadores.",
+    tags: ["droppfy", "nota fiscal", "balanço", "tributário", "empresa", "fiscal"],
+    badges: ["Ecossistema"],
+    image: "assets/products/ianf.svg",
+    offers: [o("Conhecer o IANF", "https://ianf.contatodroppfy.workers.dev", "Balanços e nota fiscal")],
+  },
   {
     id: "droppfy-log",
     name: "Droppfy Logistics AI",
@@ -651,7 +745,7 @@ const RAW = [
   },
 ];
 
-export const ASSET_VERSION = "20261102";
+export const ASSET_VERSION = "20261126";
 
 export const CATALOG = RAW.map((p, index) => {
   const cat = CATEGORIES.find((c) => c.id === p.category) || CATEGORIES[0];
@@ -659,8 +753,8 @@ export const CATALOG = RAW.map((p, index) => {
   return {
     ...p,
     order: index,
-    image: `assets/products/${p.id}.webp?v=${ASSET_VERSION}`,
-    imageSmall: `assets/products/${p.id}-480.webp?v=${ASSET_VERSION}`,
+    image: p.image || `assets/products/${p.id}.webp?v=${ASSET_VERSION}`,
+    imageSmall: p.imageSmall || p.image || `assets/products/${p.id}-480.webp?v=${ASSET_VERSION}`,
     imageAlt: p.imageAlt || `${p.name} — ${p.tagline}`,
     categoryLabel: cat.label,
     categoryShort: cat.short,

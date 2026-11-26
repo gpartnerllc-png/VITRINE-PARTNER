@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Ilustração conceitual de distribuição e revenda">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#fff7e8"/></linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7edf4"/><stop offset="1" stop-color="#b9c7d8"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe7a3"/><stop offset="1" stop-color="#d99b2b"/></linearGradient>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#16263c" flood-opacity=".16"/></filter>
+  </defs>
+  <rect width="960" height="600" rx="36" fill="url(#bg)"/>
+  <circle cx="790" cy="120" r="150" fill="#22d3ee" opacity=".08"/>
+  <circle cx="150" cy="510" r="190" fill="#f5c45e" opacity=".10"/>
+  <g filter="url(#shadow)">
+    <path d="M250 250 430 170 610 250 430 335Z" fill="#f6f8fb"/>
+    <path d="M250 250 430 335 430 505 250 415Z" fill="url(#box)"/>
+    <path d="M430 335 610 250 610 415 430 505Z" fill="#9fb0c5"/>
+    <path d="M430 170 510 210 330 292 250 250Z" fill="#d6e0eb"/>
+    <path d="M330 292 510 210 510 250 430 292 330 330Z" fill="url(#gold)" opacity=".92"/>
+    <path d="M275 300 375 345 375 390 275 345Z" fill="#fff" opacity=".8"/>
+    <path d="M292 315 356 345" stroke="#22d3ee" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(565 105) rotate(8)">
+    <rect x="0" y="80" width="120" height="220" rx="26" fill="#fff"/>
+    <rect x="0" y="80" width="120" height="54" rx="24" fill="#16263c"/>
+    <rect x="18" y="165" width="84" height="74" rx="12" fill="#e8f8fc"/>
+    <path d="M60 178v48M42 202h36" stroke="#22d3ee" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(650 300) rotate(-10)">
+    <rect width="150" height="112" rx="20" fill="#fff"/>
+    <rect x="18" y="22" width="114" height="68" rx="12" fill="url(#gold)"/>
+    <circle cx="112" cy="56" r="18" fill="#fff" opacity=".75"/>
+  </g>
+</svg>

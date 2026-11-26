@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Ilustração conceitual de SmartPOS e pagamentos">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#fff7e8"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#39485c"/><stop offset="1" stop-color="#111a28"/></linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8fbff"/><stop offset="1" stop-color="#a5e8f5"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe7a3"/><stop offset="1" stop-color="#d99b2b"/></linearGradient>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="26" stdDeviation="24" flood-color="#16263c" flood-opacity=".20"/></filter>
+  </defs>
+  <rect width="960" height="600" rx="36" fill="url(#bg)"/>
+  <circle cx="160" cy="130" r="170" fill="#22d3ee" opacity=".08"/>
+  <circle cx="820" cy="500" r="180" fill="#f5c45e" opacity=".10"/>
+  <g filter="url(#shadow)" transform="translate(255 80)">
+    <path d="M150 0h270l55 65v300H150Z" fill="url(#body)"/>
+    <rect x="180" y="42" width="255" height="205" rx="18" fill="url(#screen)"/>
+    <rect x="205" y="72" width="150" height="22" rx="11" fill="#16263c" opacity=".78"/>
+    <rect x="205" y="112" width="205" height="14" rx="7" fill="#22d3ee" opacity=".55"/>
+    <rect x="205" y="142" width="165" height="14" rx="7" fill="#22d3ee" opacity=".35"/>
+    <circle cx="355" cy="205" r="28" fill="url(#gold)"/>
+    <path d="M355 190v30M340 205h30" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+    <rect x="180" y="285" width="255" height="45" rx="12" fill="#0a111c"/>
+    <path d="M205 307h95" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+    <path d="M150 365h325l55 60v75H150Z" fill="#26364a"/>
+    <path d="M205 400h250" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".25"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(650 150) rotate(12)">
+    <rect width="170" height="105" rx="18" fill="#fff"/>
+    <rect x="16" y="18" width="138" height="24" rx="8" fill="url(#gold)"/>
+    <circle cx="132" cy="76" r="17" fill="#16263c" opacity=".15"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(680 385) rotate(-9)">
+    <rect width="190" height="120" rx="20" fill="#e8f8fc"/>
+    <circle cx="58" cy="60" r="28" fill="#22d3ee" opacity=".55"/>
+    <rect x="102" y="35" width="62" height="12" rx="6" fill="#16263c" opacity=".35"/>
+    <rect x="102" y="62" width="48" height="12" rx="6" fill="#16263c" opacity=".20"/>
+  </g>
+</svg>

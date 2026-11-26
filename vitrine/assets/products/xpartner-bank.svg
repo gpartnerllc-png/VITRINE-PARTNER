@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Ilustração conceitual de núcleo financeiro">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#fff7e8"/></linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cfd9e6"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe7a3"/><stop offset="1" stop-color="#d99b2b"/></linearGradient>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#16263c" flood-opacity=".16"/></filter>
+  </defs>
+  <rect width="960" height="600" rx="36" fill="url(#bg)"/>
+  <circle cx="160" cy="130" r="170" fill="#22d3ee" opacity=".08"/>
+  <circle cx="820" cy="500" r="180" fill="#f5c45e" opacity=".10"/>
+  <g filter="url(#shadow)">
+    <path d="M230 220 480 105 730 220 480 335Z" fill="#fff"/>
+    <path d="M230 220 480 335 480 385 230 270Z" fill="#b8c6d6"/>
+    <path d="M480 335 730 220 730 270 480 385Z" fill="#9fb0c5"/>
+    <rect x="280" y="280" width="70" height="170" rx="12" fill="url(#stone)"/>
+    <rect x="445" y="280" width="70" height="170" rx="12" fill="url(#stone)"/>
+    <rect x="610" y="280" width="70" height="170" rx="12" fill="url(#stone)"/>
+    <rect x="245" y="445" width="470" height="45" rx="14" fill="#16263c"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(620 85) rotate(10)">
+    <rect width="210" height="135" rx="24" fill="url(#gold)"/>
+    <rect x="24" y="30" width="120" height="20" rx="10" fill="#fff" opacity=".8"/>
+    <circle cx="164" cy="96" r="25" fill="#fff" opacity=".78"/>
+    <circle cx="164" cy="96" r="12" fill="url(#gold)"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(150 380)">
+    <circle cx="0" cy="0" r="58" fill="#e8f8fc"/>
+    <circle cx="90" cy="0" r="58" fill="#22d3ee" opacity=".45"/>
+    <circle cx="45" cy="60" r="58" fill="url(#gold)"/>
+  </g>
+</svg>

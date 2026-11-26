@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Ilustração conceitual de logística e fretes">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#fff7e8"/></linearGradient>
+    <linearGradient id="truck" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce5ef"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe7a3"/><stop offset="1" stop-color="#d99b2b"/></linearGradient>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#16263c" flood-opacity=".16"/></filter>
+  </defs>
+  <rect width="960" height="600" rx="36" fill="url(#bg)"/>
+  <circle cx="790" cy="130" r="170" fill="#f5c45e" opacity=".10"/>
+  <circle cx="140" cy="500" r="180" fill="#22d3ee" opacity=".08"/>
+  <path d="M120 410c130-180 250-180 350-80s210 80 370-70" fill="none" stroke="#22d3ee" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 28" opacity=".45"/>
+  <g filter="url(#shadow)">
+    <rect x="220" y="220" width="360" height="210" rx="26" fill="url(#truck)"/>
+    <path d="M580 285h120l90 90v55H580Z" fill="#b8c6d6"/>
+    <path d="M612 305h72l62 62h-134Z" fill="#e8f8fc"/>
+    <rect x="220" y="220" width="360" height="58" rx="26" fill="#16263c"/>
+    <path d="M270 335h210" stroke="#22d3ee" stroke-width="18" stroke-linecap="round"/>
+    <path d="M270 375h150" stroke="#b8c6d6" stroke-width="14" stroke-linecap="round"/>
+    <rect x="260" y="430" width="470" height="28" rx="14" fill="#16263c"/>
+    <circle cx="340" cy="458" r="58" fill="#16263c"/>
+    <circle cx="340" cy="458" r="28" fill="#dce5ef"/>
+    <circle cx="690" cy="458" r="58" fill="#16263c"/>
+    <circle cx="690" cy="458" r="28" fill="#dce5ef"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(690 90)">
+    <path d="M90 0C40 0 0 40 0 90s40 90 90 90 90-40 90-90-40-90-90-90Z" fill="url(#gold)"/>
+    <circle cx="90" cy="90" r="48" fill="#fff7e8"/>
+    <path d="m66 90 18 18 34-38" fill="none" stroke="#16263c" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

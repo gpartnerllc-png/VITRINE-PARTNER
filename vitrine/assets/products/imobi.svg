@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Ilustração conceitual de curadoria imobiliária">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#fff7e8"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dff8ff"/><stop offset="1" stop-color="#8ed7ea"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe7a3"/><stop offset="1" stop-color="#d99b2b"/></linearGradient>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#16263c" flood-opacity=".15"/></filter>
+  </defs>
+  <rect width="960" height="600" rx="36" fill="url(#bg)"/>
+  <circle cx="170" cy="140" r="170" fill="#22d3ee" opacity=".08"/>
+  <circle cx="820" cy="500" r="180" fill="#f5c45e" opacity=".10"/>
+  <g filter="url(#shadow)">
+    <path d="M255 190 445 115 635 190 445 268Z" fill="#fff"/>
+    <path d="M255 190 445 268 445 486 255 405Z" fill="#e5ebf2"/>
+    <path d="M445 268 635 190 635 405 445 486Z" fill="#b8c6d6"/>
+    <path d="M292 226 420 288 420 340 292 278Z" fill="url(#glass)"/>
+    <path d="M292 304 420 366 420 418 292 356Z" fill="url(#glass)"/>
+    <path d="M470 300 598 238 598 290 470 352Z" fill="url(#glass)"/>
+    <path d="M470 376 598 314 598 366 470 428Z" fill="url(#glass)"/>
+    <path d="M376 330 445 365 514 330 514 442 445 486 376 442Z" fill="#16263c"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(620 90)">
+    <path d="M120 0C55 0 0 55 0 120s55 120 120 120 120-55 120-120S185 0 120 0Z" fill="url(#gold)"/>
+    <circle cx="120" cy="120" r="66" fill="#fff7e8"/>
+    <circle cx="120" cy="120" r="26" fill="#16263c"/>
+    <path d="M120 54v132M54 120h132" stroke="#fff" stroke-width="12" opacity=".8"/>
+  </g>
+  <path d="M690 280c70 80 110 120 110 165a110 110 0 0 1-220 0c0-45 40-85 110-165Z" fill="url(#gold)" filter="url(#shadow)"/>
+  <circle cx="690" cy="445" r="48" fill="#fff7e8"/>
+</svg>

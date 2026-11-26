@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Ilustração conceitual de parcelas e recebíveis">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#fff7e8"/></linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce5ef"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe7a3"/><stop offset="1" stop-color="#d99b2b"/></linearGradient>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#16263c" flood-opacity=".16"/></filter>
+  </defs>
+  <rect width="960" height="600" rx="36" fill="url(#bg)"/>
+  <circle cx="790" cy="130" r="170" fill="#f5c45e" opacity=".10"/>
+  <circle cx="140" cy="500" r="180" fill="#22d3ee" opacity=".08"/>
+  <g filter="url(#shadow)" transform="translate(245 95) rotate(-5)">
+    <rect width="330" height="400" rx="30" fill="url(#paper)"/>
+    <rect x="0" y="0" width="330" height="92" rx="30" fill="#16263c"/>
+    <rect x="0" y="62" width="330" height="30" fill="#16263c"/>
+    <g fill="#e8f8fc">
+      <rect x="42" y="132" width="48" height="48" rx="12"/><rect x="112" y="132" width="48" height="48" rx="12"/><rect x="182" y="132" width="48" height="48" rx="12"/><rect x="252" y="132" width="36" height="48" rx="12"/>
+      <rect x="42" y="202" width="48" height="48" rx="12"/><rect x="112" y="202" width="48" height="48" rx="12"/><rect x="182" y="202" width="48" height="48" rx="12"/><rect x="252" y="202" width="36" height="48" rx="12"/>
+      <rect x="42" y="272" width="48" height="48" rx="12"/><rect x="112" y="272" width="48" height="48" rx="12"/>
+    </g>
+    <rect x="182" y="272" width="106" height="48" rx="12" fill="url(#gold)"/>
+    <path d="m204 296 16 16 30-34" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(620 330)">
+    <ellipse cx="90" cy="105" rx="105" ry="38" fill="#c8d4e2"/>
+    <path d="M-15 105v55c0 21 47 38 105 38s105-17 105-38v-55" fill="#9fb0c5"/>
+    <ellipse cx="90" cy="105" rx="105" ry="38" fill="url(#gold)"/>
+    <ellipse cx="90" cy="105" rx="72" ry="24" fill="none" stroke="#fff" stroke-width="8" opacity=".65"/>
+    <path d="M90 70v70M65 82h50M65 128h50" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(655 120) rotate(12)">
+    <rect width="180" height="112" rx="22" fill="#fff"/>
+    <rect x="20" y="24" width="100" height="18" rx="9" fill="#22d3ee" opacity=".55"/>
+    <rect x="20" y="58" width="140" height="12" rx="6" fill="#16263c" opacity=".18"/>
+    <rect x="20" y="82" width="90" height="12" rx="6" fill="#16263c" opacity=".12"/>
+  </g>
+</svg>

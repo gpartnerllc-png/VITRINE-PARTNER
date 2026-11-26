@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Ilustração conceitual de balanços e nota fiscal">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#fff7e8"/></linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce5ef"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe7a3"/><stop offset="1" stop-color="#d99b2b"/></linearGradient>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#16263c" flood-opacity=".16"/></filter>
+  </defs>
+  <rect width="960" height="600" rx="36" fill="url(#bg)"/>
+  <circle cx="160" cy="130" r="170" fill="#22d3ee" opacity=".08"/>
+  <circle cx="820" cy="500" r="180" fill="#f5c45e" opacity=".10"/>
+  <g filter="url(#shadow)" transform="translate(270 70) rotate(-4)">
+    <rect width="310" height="450" rx="28" fill="url(#paper)"/>
+    <rect x="34" y="38" width="150" height="24" rx="12" fill="#16263c"/>
+    <rect x="34" y="82" width="242" height="14" rx="7" fill="#b8c6d6"/>
+    <rect x="34" y="112" width="200" height="14" rx="7" fill="#dce5ef"/>
+    <rect x="34" y="164" width="242" height="130" rx="18" fill="#e8f8fc"/>
+    <path d="M62 260v-42h44v42M126 260v-72h44v72M190 260v-96h44v96" fill="#22d3ee" opacity=".65"/>
+    <rect x="34" y="326" width="242" height="18" rx="9" fill="#dce5ef"/>
+    <rect x="34" y="362" width="180" height="18" rx="9" fill="#dce5ef"/>
+    <rect x="34" y="408" width="100" height="20" rx="10" fill="url(#gold)"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(600 160)">
+    <circle cx="120" cy="120" r="120" fill="url(#gold)"/>
+    <circle cx="120" cy="120" r="82" fill="#fff7e8"/>
+    <path d="m78 120 30 30 58-66" fill="none" stroke="#16263c" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(630 390) rotate(8)">
+    <rect width="190" height="120" rx="22" fill="#16263c"/>
+    <circle cx="58" cy="60" r="28" fill="#22d3ee" opacity=".65"/>
+    <rect x="104" y="38" width="60" height="12" rx="6" fill="#fff" opacity=".65"/>
+    <rect x="104" y="66" width="46" height="12" rx="6" fill="#fff" opacity=".30"/>
+  </g>
+</svg>

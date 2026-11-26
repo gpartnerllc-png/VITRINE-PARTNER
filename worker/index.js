@@ -268,7 +268,33 @@ async function notifyTelegram(env, lead) {
   }
 }
 
-async function handleLead(request, env) {
+async function notifyWhatsAppHub(env, lead) {
+  if (!env.WHATSAPP_HUB_URL || !env.WHATSAPP_SERVICE_TOKEN) return;
+  try {
+    const response = await fetch(`${env.WHATSAPP_HUB_URL.replace(/\/$/, "")}/api/whatsapp/send-template`, {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${env.WHATSAPP_SERVICE_TOKEN}`,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        product: "vitrine",
+        template: "droppfy_ecossistema",
+        phone: onlyDigits(lead.phone),
+        firstName: lead.name.split(/\s+/)[0],
+        opportunity: lead.productName,
+        eventId: lead.id,
+        consent: true,
+      }),
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!response.ok) console.error("whatsapp_hub", response.status);
+  } catch (error) {
+    console.error("whatsapp_hub", error?.message || String(error));
+  }
+}
+
+async function handleLead(request, env, waitUntil) {
   const body = await readJson(request, 4096);
 
   if (clean(body.company)) {
@@ -349,6 +375,15 @@ async function handleLead(request, env) {
     .run();
 
   await env.KV.put(dedupeKey, id, { expirationTtl: 300 });
+
+  const whatsappNotice = notifyWhatsAppHub(env, {
+    id,
+    name,
+    phone: phone.e164,
+    productName: product.name,
+  });
+  if (waitUntil) waitUntil(whatsappNotice);
+  else await whatsappNotice;
 
   const telegramSent = await notifyTelegram(env, {
     id,
@@ -551,6 +586,7 @@ async function handleHealth(env) {
     kv: false,
     ai: Boolean(env.AI),
     telegram: Boolean(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID),
+    whatsappMarketing: Boolean(env.WHATSAPP_HUB_URL && env.WHATSAPP_SERVICE_TOKEN),
   };
   try {
     await env.DB.prepare("SELECT 1").first();
@@ -568,14 +604,14 @@ async function handleHealth(env) {
   return json({ ok, checks, time: new Date().toISOString() }, ok ? 200 : 503);
 }
 
-async function route(request, env) {
+async function route(request, env, execution) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const method = request.method;
 
   if (method === "GET" && path === "/api/health") return handleHealth(env);
   if (method === "GET" && path === "/api/config") return handleConfig(env);
-  if (method === "POST" && path === "/api/lead") return handleLead(request, env);
+  if (method === "POST" && path === "/api/lead") return handleLead(request, env, execution?.waitUntil.bind(execution));
   if (method === "POST" && path === "/api/event") return handleEvent(request, env);
   if (method === "POST" && path === "/api/ai") return handleAi(request, env);
 
@@ -583,14 +619,14 @@ async function route(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, execution) {
     const url = new URL(request.url);
 
     if (url.pathname.startsWith("/api/")) {
       const cors = corsHeaders(request, env);
       if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
       try {
-        const response = await route(request, env);
+        const response = await route(request, env, execution);
         return withHeaders(response, cors);
       } catch (error) {
         if (error instanceof HttpError) {
