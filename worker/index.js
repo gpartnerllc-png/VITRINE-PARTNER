@@ -307,6 +307,7 @@ async function handleLead(request, env, waitUntil) {
   if (body.consent !== true) {
     throw new HttpError(422, "É necessário consentir com o tratamento dos dados.", "consent");
   }
+  const marketingConsent = body.marketingConsent === true;
 
   const name = validateName(body.name);
   const { email, domain } = validateEmail(body.email);
@@ -342,7 +343,7 @@ async function handleLead(request, env, waitUntil) {
   const country = clean(request.headers.get("cf-ipcountry"), 8);
   const city = clean(request.cf?.city, 60);
 
-  await env.DB.prepare(
+  const leadStatement = env.DB.prepare(
     `INSERT INTO leads (id, created_at, name, email, email_normalized, email_domain, phone, phone_e164,
       product_id, product_name, offer_id, offer_label, offer_url, source, page, user_agent, ip_hash,
       country, city, consent, status, telegram_sent)
@@ -371,19 +372,36 @@ async function handleLead(request, env, waitUntil) {
       1,
       "new",
       0,
-    )
-    .run();
+    );
+
+  const statements = [leadStatement];
+  if (marketingConsent) {
+    const consentMetadata = JSON.stringify({
+      leadId: id,
+      phoneHash: await sha256(`${phone.e164}:${env.IP_SALT || "vitrine-xpartner"}`),
+      status: "granted",
+      source: "lead_form",
+      policyVersion: "2026-11-27",
+    });
+    statements.push(
+      env.DB.prepare("INSERT INTO events (created_at, type, product_id, offer_id, meta) VALUES (?,?,?,?,?)")
+        .bind(createdAt, "marketing_consent", product.id, offer.id, consentMetadata),
+    );
+  }
+  await env.DB.batch(statements);
 
   await env.KV.put(dedupeKey, id, { expirationTtl: 300 });
 
-  const whatsappNotice = notifyWhatsAppHub(env, {
-    id,
-    name,
-    phone: phone.e164,
-    productName: product.name,
-  });
-  if (waitUntil) waitUntil(whatsappNotice);
-  else await whatsappNotice;
+  if (marketingConsent) {
+    const whatsappNotice = notifyWhatsAppHub(env, {
+      id,
+      name,
+      phone: phone.e164,
+      productName: product.name,
+    });
+    if (waitUntil) waitUntil(whatsappNotice);
+    else await whatsappNotice;
+  }
 
   const telegramSent = await notifyTelegram(env, {
     id,

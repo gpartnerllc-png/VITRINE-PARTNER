@@ -2491,7 +2491,7 @@ dialog[open] .dialog-shell {
         </article>
         <article class="trust-item">
           <span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg></span>
-          <div><h3>Contato protegido</h3><p>E-mail e telefone válidos, consentimento LGPD e uso restrito ao atendimento da sua solicitação.</p></div>
+          <div><h3>Contato protegido</h3><p>E-mail e telefone válidos, consentimento LGPD separado para atendimento e marketing.</p></div>
         </article>
       </div>
     </div>
@@ -3697,7 +3697,12 @@ dialog[open] .dialog-shell {
 
         <label class="consent">
           <input id="leadConsent" type="checkbox" required>
-          <span>Autorizo o contato da xPartner por e-mail ou WhatsApp e o tratamento dos meus dados conforme a <a href="./privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> (LGPD).</span>
+          <span>Autorizo o registro dos meus dados para validar o contato e liberar o acesso, conforme a <a href="./privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> (LGPD).</span>
+        </label>
+
+        <label class="consent">
+          <input id="leadMarketingConsent" type="checkbox">
+          <span>Quero receber ofertas e novidades do Ecossistema Droppfy por WhatsApp. O consentimento é opcional e posso enviar <b>PARAR</b> a qualquer momento.</span>
         </label>
 
         <button class="lead-submit" id="leadSubmit" type="submit">

@@ -201,6 +201,7 @@ const privacyBody = `
     <li>validar que o contato é real (formato de e-mail, domínio e DDD do telefone);</li>
     <li>liberar o link oficial solicitado;</li>
     <li>entrar em contato sobre a oportunidade escolhida, quando você autoriza;</li>
+    <li>enviar ofertas e novidades por WhatsApp somente quando o consentimento opcional de marketing é marcado;</li>
     <li>prevenir fraude, abuso e envio automatizado de cadastros.</li>
   </ul>
 
@@ -208,7 +209,7 @@ const privacyBody = `
   <p>Tratamos seus dados com base no seu consentimento (art. 7º, I, da LGPD) e no legítimo interesse para segurança e prevenção a fraude (art. 7º, IX). Você pode revogar o consentimento a qualquer momento.</p>
 
   <h2>5. Compartilhamento</h2>
-  <p>Os dados são armazenados em infraestrutura da Cloudflare e enviados à equipe xPartner por meio de canal privado de mensagens. Quando você autoriza o contato por WhatsApp, o número, o primeiro nome e a oportunidade escolhida são processados pela Meta para entrega da mensagem. Não vendemos seus dados. O parceiro escolhido só recebe seus dados se você mesmo os informar no site oficial dele.</p>
+  <p>Os dados são armazenados em infraestrutura da Cloudflare e enviados à equipe xPartner por meio de canal privado de mensagens. Quando você marca o consentimento opcional de marketing, o número, o primeiro nome e a oportunidade escolhida são processados pela Meta para entrega da mensagem. Não vendemos seus dados. O parceiro escolhido só recebe seus dados se você mesmo os informar no site oficial dele.</p>
 
   <h2>6. Cookies e armazenamento local</h2>
   <p>Não usamos cookies de publicidade. Utilizamos armazenamento de sessão apenas para lembrar, durante a sua visita, quais acessos já foram liberados.</p>
@@ -343,6 +344,7 @@ await writeSiteFile(
 );
 
 await fs.copyFile(path.join(OUT, "catalog.js"), path.join(ROOT, "catalog.js"));
+await fs.copyFile(path.join(ROOT, "app.js"), path.join(OUT, "app.js"));
 const rootProducts = path.join(ROOT, "assets", "products");
 await fs.mkdir(rootProducts, { recursive: true });
 for (const file of await fs.readdir(path.join(OUT, "assets", "products"))) {

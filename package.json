@@ -8,7 +8,8 @@
     "build": "node scripts/build-site.mjs",
     "dev": "wrangler dev",
     "deploy": "npm run build && wrangler deploy",
-    "check": "node scripts/check-catalog.mjs"
+    "check": "node scripts/check-catalog.mjs",
+    "test:lead-consent": "node --test scripts/test-lead-consent.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.40.0"

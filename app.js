@@ -585,6 +585,7 @@ async function submitLead(e) {
     offerId: leadOffer.id,
     offerUrl: leadOffer.url,
     consent: true,
+    marketingConsent: $("#leadMarketingConsent").checked,
     company: $("#leadCompany").value,
     elapsed: Math.round(performance.now() - formStartedAt),
     source: "vitrine",
