@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="ARGON Gestão">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#131c3a"/>
+      <stop offset="1" stop-color="#1e2a52"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <rect width="960" height="600" fill="url(#glow)"/>
+  <circle cx="480" cy="252" r="118" fill="none" stroke="#34d399" stroke-width="3" opacity="0.9"/>
+  <text x="480" y="290" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="104" font-weight="700" fill="#34d399">AG</text>
+  <text x="480" y="452" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700" fill="#f4f2ff">ARGON Gestão</text>
+  <text x="480" y="502" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#a3a3b8">Ecossistema x-Partner</text>
+</svg>
