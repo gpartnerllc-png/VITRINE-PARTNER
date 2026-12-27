@@ -148,7 +148,7 @@ const RAW = [
     tags: ["droppfy", "pdv", "caixa", "pix", "fiscal", "cbs", "ibs", "reforma tributária"],
     badges: ["Ecossistema"],
     image: "assets/products/argon-pay.svg",
-    offers: [o("Conhecer o Argon Pay", "https://pdv-ia-fiscal-2027.contatodroppfy.workers.dev", "PDV com fiscal 2027")],
+    offers: [o("Conhecer o Argon Pay", "https://pay.argongestao.com", "PDV com fiscal 2027")],
   },
   {
     id: "govdna",
