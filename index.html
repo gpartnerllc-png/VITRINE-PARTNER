@@ -459,22 +459,21 @@ textarea {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  opacity: 0.34;
+  opacity: 0.18;
   filter: saturate(1.05);
-  will-change: transform;
-  animation: hero-poster-spin 80s linear infinite;
 }
 
-@keyframes hero-poster-spin {
-  0% {
-    transform: scale(1.72) rotate(0deg);
-  }
-  50% {
-    transform: scale(1.8) rotate(180deg);
-  }
-  100% {
-    transform: scale(1.72) rotate(360deg);
-  }
+#neuralBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  will-change: opacity;
+}
+#neuralBg.is-live {
+  opacity: 0.9;
 }
 
 #neuralGlobe {
@@ -2472,6 +2471,7 @@ dialog[open] .dialog-shell {
   <section class="hero" aria-labelledby="heroTitle">
     <div class="hero-visual" aria-hidden="true">
       <img class="hero-poster" src="./assets/hero-neural.webp" srcset="./assets/hero-neural-800.webp 800w, ./assets/hero-neural.webp 1600w" sizes="100vw" alt="" width="1600" height="914" fetchpriority="high" decoding="async">
+      <canvas id="neuralBg"></canvas>
       <canvas id="neuralGlobe"></canvas>
     </div>
 
@@ -3863,6 +3863,6 @@ dialog[open] .dialog-shell {
   <style>.card{opacity:1;transform:none}.reveal{opacity:1;transform:none}</style>
 </noscript>
 
-<script type="module" src="./app.js?v=20261226"></script>
+<script type="module" src="./app.js?v=20261227"></script>
 </body>
 </html>
