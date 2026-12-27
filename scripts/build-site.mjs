@@ -239,7 +239,7 @@ const simplePage = ({ title, description, body, canonical }) => `<!DOCTYPE html>
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="${canonical}">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#05060a">
+<meta name="theme-color" content="#fdf3d8">
 <style>${css}</style>
 </head>
 <body>
@@ -290,8 +290,8 @@ await writeSiteFile(
       start_url: "./",
       scope: "./",
       display: "standalone",
-      background_color: "#05060a",
-      theme_color: "#05060a",
+      background_color: "#fff8e6",
+      theme_color: "#fdf3d8",
       icons: [
         { src: "./icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
         { src: "./icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },

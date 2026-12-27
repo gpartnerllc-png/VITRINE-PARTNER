@@ -1,6 +1,8 @@
 // Animated neural globe for the hero. Pure canvas, no dependencies.
 // Light-theme palette (gold/blue on ivory), adapted 2026-12-26: same engine,
 // node/edge/star/halo colors retuned for the light background.
+// Motion upgrade 2026-12-26: full continuous rotation, living axis, breathing
+// radius, node twinkle and data comets traveling along the neural edges.
 const TAU = Math.PI * 2;
 
 function fibSphere(count) {
@@ -15,6 +17,7 @@ function fibSphere(count) {
       y,
       z: Math.sin(theta) * r,
       hue: (Math.sin(i * 12.9898) * 43758.5453) % 1,
+      tw: Math.random() * TAU,
     });
   }
   return nodes;
@@ -59,15 +62,17 @@ export function initGlobe(canvas, opts = {}) {
   let pulses = [];
   let stars = [];
   let raf = 0;
+  let lastTime = 0;
   let visible = true;
   let running = false;
-  let t = 0;
   let mouseX = 0;
   let mouseY = 0;
   let targetX = 0;
   let targetY = 0;
 
   const palette = ["#c9920e", "#2563eb", "#d97706", "#1e40af", "#0284c7"];
+  const cometColors = ["#d97706", "#2563eb", "#d97706", "#2563eb"];
+  const TRAIL = 6;
 
   function setup() {
     const rect = canvas.getBoundingClientRect();
@@ -85,10 +90,11 @@ export function initGlobe(canvas, opts = {}) {
 
     nodes = fibSphere(count);
     edges = buildEdges(nodes, Math.round(count * 2.6));
-    pulses = Array.from({ length: 18 }, () => ({
+    pulses = Array.from({ length: 26 }, (_, i) => ({
       e: Math.floor(Math.random() * edges.length),
       t: Math.random(),
-      speed: 0.0016 + Math.random() * 0.0026,
+      speed: 0.09 + Math.random() * 0.21,
+      color: cometColors[i % cometColors.length],
     }));
     stars = Array.from({ length: Math.round(Math.min(120, area / 12000)) }, () => ({
       x: Math.random() * width,
@@ -121,19 +127,30 @@ export function initGlobe(canvas, opts = {}) {
       ctx.fill();
     }
 
-    const ay = t * 0.00013 + mouseX * 0.5;
-    const ax = -0.24 + mouseY * 0.32;
+    // Continuous full rotation + gentle axial wobble, so the whole sphere is always in motion.
+    const ay = time * 0.0003 + mouseX * 0.5;
+    const ax = -0.24 + Math.sin(time * 0.00009) * 0.13 + mouseY * 0.32;
+    const rDraw = radius * (1 + Math.sin(time * 0.00045) * 0.012);
     const pts = new Array(nodes.length);
     for (let i = 0; i < nodes.length; i++) {
       const r = rotatePoint(nodes[i], ay, ax);
       const persp = 1.9 / (1.9 - r.z * 0.62);
       pts[i] = {
-        x: cx + r.x * radius * persp,
-        y: cy + r.y * radius * persp,
+        x: cx + r.x * rDraw * persp,
+        y: cy + r.y * rDraw * persp,
         z: r.z,
         s: persp,
       };
     }
+
+    const halo = ctx.createRadialGradient(cx, cy, rDraw * 0.55, cx, cy, rDraw * 1.25);
+    halo.addColorStop(0, "rgba(207, 154, 31, 0)");
+    halo.addColorStop(0.55, "rgba(207, 154, 31, 0.1)");
+    halo.addColorStop(1, "rgba(37, 99, 235, 0.05)");
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(cx, cy, rDraw * 1.25, 0, TAU);
+    ctx.fill();
 
     ctx.lineWidth = 1;
     const edgeCount = edges.length;
@@ -157,51 +174,76 @@ export function initGlobe(canvas, opts = {}) {
       const alpha = 0.18 + (p.z + 1) * 0.42;
       const hue = nodes[i].hue;
       const color = palette[Math.floor((hue + 1.4) * palette.length) % palette.length];
+      const twinkle = 1 + Math.sin(time * 0.0022 + nodes[i].tw) * 0.22;
       ctx.globalAlpha = Math.min(1, alpha);
       ctx.fillStyle = color;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, (p.z > 0.55 ? 1.7 : 1.1) * p.s, 0, TAU);
+      ctx.arc(p.x, p.y, (p.z > 0.55 ? 1.7 : 1.1) * p.s * twinkle, 0, TAU);
       ctx.fill();
     }
     ctx.globalAlpha = 1;
 
+    // Data comets traveling along the neural edges.
     for (const pulse of pulses) {
-      pulse.t += pulse.speed * 16;
-      if (pulse.t > 1) {
-        pulse.t = 0;
-        pulse.e = Math.floor(Math.random() * edges.length);
+      if (pulse.e >= edgeCount) {
+        pulse.e = Math.floor(Math.random() * edgeCount);
+        continue;
       }
       const [a, b] = edges[pulse.e];
       const pa = pts[a];
       const pb = pts[b];
       if (pa.z < -0.3 || pb.z < -0.3) continue;
-      const x = pa.x + (pb.x - pa.x) * pulse.t;
-      const y = pa.y + (pb.y - pa.y) * pulse.t;
-      const rad = 7 + Math.sin(pulse.t * Math.PI) * 7;
-      const grad = ctx.createRadialGradient(x, y, 0, x, y, rad);
+
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      let prevX = 0;
+      let prevY = 0;
+      for (let k = TRAIL; k >= 0; k--) {
+        const tk = Math.max(0, pulse.t - k * 0.045);
+        const x = pa.x + (pb.x - pa.x) * tk;
+        const y = pa.y + (pb.y - pa.y) * tk;
+        if (k < TRAIL) {
+          const fade = 1 - k / TRAIL;
+          ctx.strokeStyle = pulse.color;
+          ctx.globalAlpha = Math.max(0, fade * 0.45 - 0.1);
+          ctx.lineWidth = 0.6 + fade * 2.1;
+          ctx.beginPath();
+          ctx.moveTo(prevX, prevY);
+          ctx.lineTo(x, y);
+          ctx.stroke();
+        }
+        prevX = x;
+        prevY = y;
+      }
+      ctx.globalAlpha = 1;
+
+      const headX = prevX;
+      const headY = prevY;
+      const rad = 6 + Math.sin(pulse.t * Math.PI * 4) * 2.4;
+      const grad = ctx.createRadialGradient(headX, headY, 0, headX, headY, rad * 1.7);
       grad.addColorStop(0, "rgba(255, 236, 179, 0.95)");
-      grad.addColorStop(0.35, "rgba(245, 196, 94, 0.45)");
+      grad.addColorStop(0.4, pulse.color === "#d97706" ? "rgba(245, 196, 94, 0.5)" : "rgba(37, 99, 235, 0.45)");
       grad.addColorStop(1, "rgba(245, 196, 94, 0)");
       ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.arc(x, y, rad, 0, TAU);
+      ctx.arc(headX, headY, rad * 1.7, 0, TAU);
       ctx.fill();
     }
-
-    const halo = ctx.createRadialGradient(cx, cy, radius * 0.55, cx, cy, radius * 1.25);
-    halo.addColorStop(0, "rgba(207, 154, 31, 0)");
-    halo.addColorStop(0.55, "rgba(207, 154, 31, 0.1)");
-    halo.addColorStop(1, "rgba(37, 99, 235, 0.05)");
-    ctx.fillStyle = halo;
-    ctx.beginPath();
-    ctx.arc(cx, cy, radius * 1.25, 0, TAU);
-    ctx.fill();
   }
 
   function frame(time) {
-    t = time;
+    if (!lastTime) lastTime = time;
+    const dt = Math.min(80, time - lastTime);
+    lastTime = time;
     mouseX += (targetX - mouseX) * 0.045;
     mouseY += (targetY - mouseY) * 0.045;
+    for (const pulse of pulses) {
+      pulse.t += (pulse.speed * dt) / 1000;
+      if (pulse.t > 1) {
+        pulse.t = 0;
+        pulse.e = Math.floor(Math.random() * edges.length);
+      }
+    }
     draw(time);
     raf = requestAnimationFrame(frame);
   }
@@ -230,7 +272,7 @@ export function initGlobe(canvas, opts = {}) {
 
   const resizeObserver = new ResizeObserver(() => {
     setup();
-    if (reduced) draw(0);
+    if (reduced) draw(1200);
   });
   resizeObserver.observe(canvas);
 
