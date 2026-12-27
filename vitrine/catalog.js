@@ -301,6 +301,17 @@ const RAW = [
     offers: [o("Conhecer o 7X Ultra", "https://tv.droppfy.com", "Streaming 4K")],
   },
   {
+    id: "argon-rede",
+    name: "Argon Rede",
+    category: "ecossistema",
+    tagline: "A rede Wi-Fi da casa com gestão e cobrança automáticas.",
+    desc: "Sistema da x-Partner para a rede Wi-Fi da casa: cada cliente tem conta própria, acompanha o ciclo de 31 dias e paga pelo InfinitePay, com bloqueio e reativação automáticos conforme o pagamento.",
+    tags: ["droppfy", "wi-fi", "rede", "internet", "casa", "cobrança automática"],
+    badges: ["Ecossistema"],
+    image: "assets/products/argon-rede.svg",
+    offers: [o("Acessar o Argon Rede", "https://wifi.argongestao.com/rede", "Rede Wi-Fi da casa")],
+  },
+  {
     id: "tiny",
     name: "Olist Tiny",
     category: "logistica",
