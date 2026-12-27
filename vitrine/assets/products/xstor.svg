@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="X-STOR">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#131c3a"/>
+      <stop offset="1" stop-color="#1e2a52"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#f472b6" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#f472b6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <rect width="960" height="600" fill="url(#glow)"/>
+  <circle cx="480" cy="252" r="118" fill="none" stroke="#f472b6" stroke-width="3" opacity="0.9"/>
+  <text x="480" y="290" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="104" font-weight="700" fill="#f472b6">X</text>
+  <text x="480" y="452" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700" fill="#f4f2ff">X-STOR</text>
+  <text x="480" y="502" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#a3a3b8">Ecossistema x-Partner</text>
+</svg>

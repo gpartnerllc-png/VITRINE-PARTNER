@@ -8,11 +8,30 @@
       <stop offset="0" stop-color="#f5c45e" stop-opacity="0.35"/>
       <stop offset="1" stop-color="#f5c45e" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="lgOuro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe9a8"/><stop offset=".45" stop-color="#f5c45e"/><stop offset="1" stop-color="#e07f2e"/>
+    </linearGradient>
+    <linearGradient id="lgSombra" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a650f"/><stop offset="1" stop-color="#5c3a08"/>
+    </linearGradient>
   </defs>
   <rect width="960" height="600" fill="url(#bg)"/>
   <rect width="960" height="600" fill="url(#glow)"/>
-  <circle cx="480" cy="252" r="118" fill="none" stroke="#f5c45e" stroke-width="3" opacity="0.9"/>
-  <text x="480" y="290" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="104" font-weight="700" fill="#f5c45e">A</text>
+  <svg x="312" y="84" width="336" height="336" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <g transform="translate(2.4,2.8)" opacity=".75">
+      <path fill="url(#lgSombra)" d="M32 8 L55 54 L45 54 L32 26 L19 54 L9 54 Z"/>
+      <path fill="url(#lgSombra)" d="M24.5 38.5 L39.5 38.5 L39.5 43.5 L24.5 43.5 Z"/>
+    </g>
+    <path fill="url(#lgOuro)" stroke="#ffe9a8" stroke-width=".7" d="M32 8 L55 54 L45 54 L32 26 L19 54 L9 54 Z M32 29.5 L36.9 38.5 L27.1 38.5 Z" fill-rule="evenodd"/>
+    <path fill="url(#lgOuro)" d="M24.5 38.5 L39.5 38.5 L39.5 43.5 L24.5 43.5 Z"/>
+    <rect x="26.4" y="47" width="3.2" height="5.5" rx="1.6" fill="#ffd97a"/>
+    <rect x="30.4" y="44.5" width="3.2" height="8" rx="1.6" fill="#ffd97a"/>
+    <rect x="34.4" y="47" width="3.2" height="5.5" rx="1.6" fill="#ffd97a"/>
+    <g>
+      <ellipse cx="32" cy="32" rx="29.5" ry="12" transform="rotate(-18 32 32)" stroke="rgba(245,196,94,.55)" stroke-width="1.6"/>
+      <circle cx="58.6" cy="22.8" r="3.1" fill="#ffd97a" stroke="#a97b12" stroke-width=".8"/>
+    </g>
+  </svg>
   <text x="480" y="452" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700" fill="#f4f2ff">Argon</text>
   <text x="480" y="502" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#a3a3b8">Ecossistema x-Partner</text>
 </svg>

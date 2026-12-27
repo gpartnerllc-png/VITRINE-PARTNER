@@ -1,4 +1,6 @@
 // Animated neural globe for the hero. Pure canvas, no dependencies.
+// Light-theme palette (gold/blue on ivory), adapted 2026-12-26: same engine,
+// node/edge/star/halo colors retuned for the light background.
 const TAU = Math.PI * 2;
 
 function fibSphere(count) {
@@ -65,7 +67,7 @@ export function initGlobe(canvas, opts = {}) {
   let targetX = 0;
   let targetY = 0;
 
-  const palette = ["#a78bfa", "#22d3ee", "#f5c45e", "#e9d5ff", "#67e8f9"];
+  const palette = ["#c9920e", "#2563eb", "#d97706", "#1e40af", "#0284c7"];
 
   function setup() {
     const rect = canvas.getBoundingClientRect();
@@ -114,7 +116,7 @@ export function initGlobe(canvas, opts = {}) {
     for (const s of stars) {
       s.a = 0.12 + Math.abs(Math.sin(time * s.s * 2 + s.x)) * 0.38;
       ctx.beginPath();
-      ctx.fillStyle = `rgba(220, 225, 255, ${s.a.toFixed(3)})`;
+      ctx.fillStyle = `rgba(150, 124, 52, ${(s.a * 0.4).toFixed(3)})`;
       ctx.arc(s.x, s.y, s.r, 0, TAU);
       ctx.fill();
     }
@@ -142,7 +144,7 @@ export function initGlobe(canvas, opts = {}) {
       const depth = (pa.z + pb.z) * 0.5;
       if (depth < -0.42) continue;
       const alpha = Math.max(0, (depth + 0.62) / 1.62) * 0.32;
-      ctx.strokeStyle = `rgba(150, 150, 235, ${alpha.toFixed(3)})`;
+      ctx.strokeStyle = `rgba(30, 58, 138, ${alpha.toFixed(3)})`;
       ctx.beginPath();
       ctx.moveTo(pa.x, pa.y);
       ctx.lineTo(pb.x, pb.y);
@@ -187,9 +189,9 @@ export function initGlobe(canvas, opts = {}) {
     }
 
     const halo = ctx.createRadialGradient(cx, cy, radius * 0.55, cx, cy, radius * 1.25);
-    halo.addColorStop(0, "rgba(124, 58, 237, 0)");
-    halo.addColorStop(0.55, "rgba(124, 58, 237, 0.08)");
-    halo.addColorStop(1, "rgba(34, 211, 238, 0)");
+    halo.addColorStop(0, "rgba(207, 154, 31, 0)");
+    halo.addColorStop(0.55, "rgba(207, 154, 31, 0.1)");
+    halo.addColorStop(1, "rgba(37, 99, 235, 0.05)");
     ctx.fillStyle = halo;
     ctx.beginPath();
     ctx.arc(cx, cy, radius * 1.25, 0, TAU);
