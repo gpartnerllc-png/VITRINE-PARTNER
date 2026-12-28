@@ -115,7 +115,7 @@ const RAW = [
     tags: ["droppfy", "nota fiscal", "balanço", "tributário", "empresa", "fiscal"],
     badges: ["Ecossistema"],
     image: "assets/products/ianf.svg",
-    offers: [o("Conhecer o IANF", "https://ianf.contatodroppfy.workers.dev", "Balanços e nota fiscal")],
+    offers: [o("Conhecer o IANF", "https://ianf.argongestao.com", "Balanços e nota fiscal")],
   },
   {
     id: "argon",
